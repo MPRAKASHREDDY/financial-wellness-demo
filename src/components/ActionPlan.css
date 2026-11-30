@@ -1,0 +1,285 @@
+
+.action-plan {
+  max-width: 1200px;
+  margin: 40px auto;
+  padding: 30px;
+  font-family: Arial, sans-serif;
+  color: #142d55;
+  background: #f5f8ff;
+  border-radius: 12px;
+}
+
+.action-plan > h1 {
+  background: #12366b;
+  color: white;
+  padding: 22px;
+  border-radius: 10px;
+  margin-bottom: 25px;
+}
+
+.action-plan > h2 {
+  font-size: 28px;
+  margin-bottom: 25px;
+}
+
+.suggested-focus {
+  background: white;
+  border: 1px solid #d7e3f7;
+  padding: 20px;
+  border-radius: 10px;
+  margin-bottom: 25px;
+}
+
+.suggested-focus h3 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+  font-size: 20px;
+}
+
+.cards-container {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+
+.action-card {
+  background: white;
+  border: 1px solid #d7e3f7;
+  border-radius: 12px;
+  padding: 25px 15px;
+  text-align: center;
+  min-height: 190px;
+  box-shadow: 0 3px 10px rgba(0, 35, 90, 0.06);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.action-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 6px 16px rgba(0, 35, 90, 0.12);
+}
+
+.card-icon {
+  font-size: 42px;
+  margin-bottom: 15px;
+}
+
+.action-card h3 {
+  font-size: 17px;
+  margin: 10px 0;
+}
+
+.info-button {
+  border: none;
+  background: #e7f0ff;
+  color: #0757c8;
+  font-size: 23px;
+  font-weight: bold;
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.info-button:hover {
+  background: #cbdfff;
+}
+
+/* Tooltip positioning */
+
+.tooltip-anchor {
+  position: relative;
+  display: inline-block;
+}
+
+.tooltip-box {
+  position: absolute;
+  top: 42px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 300px;
+  max-width: calc(100vw - 32px);
+  max-height: 70vh;
+  overflow-y: auto;
+  padding: 20px;
+  background: #ffffff;
+  border: 1px solid #d7e3f7;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  z-index: 1000;
+  animation: tooltipOpen 0.2s ease;
+}
+
+/* Tooltip header */
+
+.tooltip-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+.tooltip-header h3 {
+  color: #12366b;
+  font-size: 20px;
+  margin: 0;
+}
+
+.tooltip-close {
+  border: none;
+  background: transparent;
+  font-size: 26px;
+  color: #555;
+  cursor: pointer;
+}
+
+/* Tooltip content */
+
+.tooltip-box p {
+  color: #34445e;
+  font-size: 15px;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.tooltip-section {
+  padding: 12px 0;
+  border-bottom: 1px solid #dce4ef;
+}
+
+.tooltip-section:last-child {
+  border-bottom: none;
+}
+
+.tooltip-section h4 {
+  color: #0757c8;
+  font-size: 17px;
+  margin: 0 0 10px;
+}
+
+/* Tooltip animation */
+
+@keyframes tooltipOpen {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) translateY(-5px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+}
+
+/* Mobile: 0px to 600px */
+
+@media (max-width: 600px) {
+  .action-plan {
+    margin: 10px;
+    padding: 15px;
+  }
+
+  .action-plan > h1 {
+    font-size: 21px;
+    padding: 15px;
+  }
+
+  .action-plan > h2 {
+    font-size: 22px;
+  }
+
+  .cards-container {
+    grid-template-columns: 1fr;
+  }
+
+  .action-card {
+    min-height: 140px;
+  }
+
+  .tooltip-box {
+    width: calc(100vw - 32px);
+    max-height: 65vh;
+    padding: 16px;
+  }
+
+  .tooltip-header h3 {
+    font-size: 18px;
+  }
+
+  .tooltip-box p {
+    font-size: 14px;
+  }
+}
+
+/* Tablet: 601px to 900px */
+
+@media (min-width: 601px) and (max-width: 900px) {
+  .cards-container {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .tooltip-box {
+    width: 280px;
+  }
+}
+
+/* Medium: 901px to 1200px */
+
+@media (min-width: 901px) and (max-width: 1200px) {
+  .cards-container {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .tooltip-box {
+    width: 280px;
+  }
+}
+
+/* XL Desktop: 1201px and above */
+
+@media (min-width: 1201px) {
+  .cards-container {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .tooltip-anchor {
+    position: relative;
+    display: inline-block;
+  }
+
+  .tooltip-box {
+    top: calc(100% + 10px);
+    left: 50%;
+    width: 280px;
+    max-width: 300px;
+    max-height: none;
+    overflow-y: visible;
+    padding: 16px;
+    transform: translateX(-50%);
+  }
+}
+
+
+.language-switch {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+.language-switch button {
+  padding: 8px 16px;
+  border: 1px solid #0757c8;
+  border-radius: 6px;
+  background: white;
+  color: #0757c8;
+  cursor: pointer;
+}
+
+.language-switch button.active {
+  background: #0757c8;
+  color: white;
+}
